@@ -1,0 +1,99 @@
+===========================================================
+  VineMEMZ - JAK ZBUDOWAC .BEZ. VISUAL STUDIO
+  (najprostsza instrukcja na swiecie - 3 klikniecia)
+===========================================================
+
+Ty masz teraz folder VineMEMZ-master i chcesz dostac
+pliki wykonywalne VineMEMZ.exe. Nie masz Visual Studio.
+Nie martw sie - da sie to w 5 minut.
+
+___________________________________________________________
+ KROK 1 / 3 - SCIAGNIJ MINIMALNY ZESTAW NARZEDZI (1 plik)
+___________________________________________________________
+
+Nie instaluj nic z MSYS2 / installerow. Zrob tak:
+
+  a) Wejdz na strone:
+
+     https://github.com/brechtsanders/winlibs_mingw/releases/tag/16.1.0posix-14.0.0-ucrt-r3
+
+  b) Sciagnij plik .ZIP (NIE 7z!):
+        winlibs-x86_64-posix-seh-gcc-16.1.0-mingw-w64ucrt-14.0.0-r3.zip
+     (~270 MB, zawiera wszystko: g++, nasm, make, gdb itd.)
+
+  c) Kliknij na ZIP prawym -> Wypakuj wszystko...
+     Jako miejsce docelowe wpisz dokladnie:
+        C:\
+     (Tak, po prostu C:\  -  nie zadne podfoldery!)
+
+     Po wypakowaniu MUSISZ miec taki plik:
+        C:\mingw64\bin\g++.exe
+     Jesli go nie ma - zle rozpakowales.
+
+  d) (Opcjonalnie - NASM jest juz w C:\mingw64\bin z winlibs!)
+     Jesli chcesz osobny NASM (do budowy MBR z animowanym GIFem):
+        https://nasm.us/pub/nasm/releasebuilds/2.16.03/win64/nasm-2.16.03-installer-x64.exe
+
+
+___________________________________________________________
+ KROK 2 / 3 - JEDNO KLIKNIECIE
+___________________________________________________________
+
+Wroc do tego folderu VineMEMZ-master i kliknij DWA RAZY na:
+
+       BUILD_WYPAL_TO.bat
+
+I czekaj. Na ekranie bedzie widac co sie dzieje.
+Na koncu dostanesz wiadomosc "GOTOWE!".
+
+
+___________________________________________________________
+ KROK 3 / 3 - GDZIE JEST MOJ .EXE?
+___________________________________________________________
+
+Plik jest tutaj:
+
+       bin\VineMEMZ.exe
+
+Jesli chcesz przeniesc go gdzies, skopiuj CALY folder bin\
+(zawiera on rowniez podfolder Data\ z zasobami).
+
+___________________________________________________________
+ CO ZROBIC ZEBY MIAL PELNE WLASCIWOSCI?
+___________________________________________________________
+
+- Tapeta Mike Wazowski:
+  Wrzuc plik obrazki\mikewazowski.png przekonwertowany na
+  24-bitowy plik BMP pod nazwa:
+       VCProject\MEMZ\Data\16.bin
+  (przed budowa)
+
+- Latajaca Smajlandia zamiast John Cena:
+  Wrzuc obrazki\smajlandia.png jako 24/32-bit BMP pod nazwa:
+       VCProject\MEMZ\Data\17.bin
+  (biale tlo = przezroczyste)
+
+- Animowany GIF pushinek.gif w MBR (po restarcie komputera):
+  1. Wrzuc pushinek.gif do:  PayloadMBR\Data\Image\
+  2. Uruchom (potrzebujesz pythona + pip install Pillow):
+        py PayloadMBR\Data\Image\gif2bin.py PayloadMBR\Data\Image\pushinek.gif PayloadMBR\Data\Image\image.bin
+  3. Skompresuj:  PayloadMBR\Data\Compressor\compress.exe
+                  (jesli nie masz - skompiluj compress.c w MinGW)
+  4. Przekompiluj MBR: nasm -f bin PayloadMBR\kernel.asm -o PayloadMBR\disk.img
+  5. Uruchom ponownie  BUILD_WYPAL_TO.bat
+     (skrypt automatycznie wstrzyknie nowy MBR do VineMEMZ.exe)
+
+
+___________________________________________________________
+ WAZNE - BEZPIECZENSTWO
+___________________________________________________________
+
+ - VineMEMZ to NAPRAWDE destruktywny program.
+ - NIGDY nie uruchamiaj go na swoim glownym komputerze.
+ - Uzywaj TYLKO na maszynie wirtualnej (VirtualBox, VMware).
+ - Zeby testowac bezpiecznie: zrob snapshot VM PRZED uruchomieniem.
+
+===========================================================
+  Jesli build sie nie uda - napisz na jakim kroku,
+  a naprawimy to.
+===========================================================
